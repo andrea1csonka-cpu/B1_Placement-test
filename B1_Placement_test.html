@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B1 Angol Nyelvtani és Szövegértési Szintfelmérő (85 Kérdés)</title>
+    <style>
+        /* Alap stílusok */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f8f9fa;
+            color: #343a40;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #007bff;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 5px;
+            margin-top: 25px;
+        }
+
+        /* Teszt kérdések stílusa */
+        .question-group {
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .question {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px dashed #ced4da;
+        }
+        .question:last-child {
+            border-bottom: none;
+        }
+        .options label {
+            display: block;
+            margin: 5px 0;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .options label:hover {
+            background-color: #e9ecef;
+        }
+
+        /* Gombok és eredmények */
+        .control-buttons button {
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+            transition: background-color 0.2s;
+        }
+        #check-button {
+            background-color: #28a745;
+            color: white;
+        }
+        #check-button:hover {
+            background-color: #1e7e34;
+        }
+        #teacher-button, #download-button {
+            background-color: #ffc107;
+            color: #212529;
+        }
+        #teacher-button:hover, #download-button:hover {
+            background-color: #e0a800;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            border: 2px solid #007bff;
+            border-radius: 5px;
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            display: none; /* Alapértelmezetten rejtett */
+        }
+        
+        /* Visszajelzés stílusok (CSAK TANÁR látja) */
+        .correct {
+            background-color: #d4edda !important; /* Világoszöld */
+            border-color: #c3e6cb !important;
+        }
+        .incorrect {
+            background-color: #f8d7da !important; /* Világospiros */
+            border-color: #f5c6cb !important;
+        }
+        .correct-answer {
+            font-weight: bold;
+            color: #155724;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Tanári felület */
+        #teacher-view {
+            margin-top: 30px;
+            padding: 20px;
+            border: 3px solid #ffc107;
+            border-radius: 8px;
+            background-color: #fff3cd;
+            color: #856404;
+            display: none;
+        }
+        .reading-answer-box {
+            width: 100%;
+            height: 50px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        #student-results-summary table th, #student-results-summary table td {
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>B1 Angol Nyelvtani és Szövegértési Szintfelmérő</h1>
+    <p>A teszt 85 kérdésből áll, összesen 100 pontot ér. Kérjük, töltse ki az alábbi mezőket, mielőtt elkezdi:</p>
+    
+    <form id="quiz-form">
+        
+        <div class="question-group">
+            <h2>Személyes adatok</h2>
+            <p><label for="student-name"><strong>Név:</strong></label> <input type="text" id="student-name" required style="width: 80%;"></p>
+            <p><label for="student-class"><strong>Osztály:</strong></label> <input type="text" id="student-class" style="width: 80%;"></p>
+            <p><label for="student-email"><strong>E-mail cím:</strong></label> <input type="email" id="student-email" style="width: 80%;"></p>
+            <p><label for="test-date"><strong>Dátum:</strong></label> <input type="date" id="test-date" required style="width: 80%;"></p>
+        </div>
+        
+        <div class="question-group">
+            <h2>I. Igeidők (25 pont)</h2>
+            <div class="question" data-correct="B" data-points="1" data-q-id="1">
+                <p><strong>1.</strong> I can't go to the cinema because I ____ my homework yet.</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> A. didn't finish</label>
+                    <label><input type="radio" name="q1" value="B"> B. haven't finished</label>
+                    <label><input type="radio" name="q1" value="C"> C. am not finished</label>
+                    <label><input type="radio" name="q1" value="D"> D. wasn't finishing</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="2">
+                <p><strong>2.</strong> She ____ in this company for five years before she quit last month.</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A"> A. has worked</label>
+                    <label><input type="radio" name="q2" value="B"> B. was working</label>
+                    <label><input type="radio" name="q2" value="C"> C. had worked</label>
+                    <label><input type="radio" name="q2" value="D"> D. works</label>
+                </div>
+            </div>
+             <div class="question" data-correct="B" data-points="1" data-q-id="3">
+                <p><strong>3.</strong> If you don't hurry, we ____ the train.</p>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A"> A. miss</label>
+                    <label><input type="radio" name="q3" value="B"> B. will miss</label>
+                    <label><input type="radio" name="q3" value="C"> C. are missing</label>
+                    <label><input type="radio" name="q3" value="D"> D. missed</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="4">
+                <p><strong>4.</strong> Look at those dark clouds! I think it ____.</p>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A"> A. will rain</label>
+                    <label><input type="radio" name="q4" value="B"> B. is raining</label>
+                    <label><input type="radio" name="q4" value="C"> C. is going to rain</label>
+                    <label><input type="radio" name="q4" value="D"> D. rains</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="5">
+                <p><strong>5.</strong> When I ____ home, my sister ____ TV.</p>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A"> A. got / watched</label>
+                    <label><input type="radio" name="q5" value="B"> B. was getting / watched</label>
+                    <label><input type="radio" name="q5" value="C"> C. got / was watching</label>
+                    <label><input type="radio" name="q5" value="D"> D. was getting / was watching</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="6">
+                <p><strong>6.</strong> They ____ married in 2018 and ____ been together ever since.</p>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="A"> A. get / have</label>
+                    <label><input type="radio" name="q6" value="B"> B. got / have</label>
+                    <label><input type="radio" name="q6" value="C"> C. were getting / had</label>
+                    <label><input type="radio" name="q6" value="D"> D. got / had</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="7">
+                <p><strong>7.</strong> He ____ his key while he ____ the dog in the park yesterday.</p>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="A"> A. lost / was walking</label>
+                    <label><input type="radio" name="q7" value="B"> B. was losing / walked</label>
+                    <label><input type="radio" name="q7" value="C"> C. lost / walked</label>
+                    <label><input type="radio" name="q7" value="D"> D. has lost / walked</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="8">
+                <p><strong>8.</strong> "What are your plans for the weekend?" "I ____ my grandparents."</p>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="A"> A. will visit</label>
+                    <label><input type="radio" name="q8" value="B"> B. am visiting</label>
+                    <label><input type="radio" name="q8" value="C"> C. visit</label>
+                    <label><input type="radio" name="q8" value="D"> D. visited</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="9">
+                <p><strong>9.</strong> This is the first time I ____ such a delicious meal.</p>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="A"> A. eat</label>
+                    <label><input type="radio" name="q9" value="B"> B. ate</label>
+                    <label><input type="radio" name="q9" value="C"> C. have eaten</label>
+                    <label><input type="radio" name="q9" value="D"> D. am eating</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="10">
+                <p><strong>10.</strong> The museum ____ at 9 a.m. tomorrow morning.</p>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="A"> A. is opening</label>
+                    <label><input type="radio" name="q10" value="B"> B. opens</label>
+                    <label><input type="radio" name="q10" value="C"> C. will open</label>
+                    <label><input type="radio" name="q10" value="D"> D. opening</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="11">
+                <p><strong>11.</strong> She ____ to London three times this year.</p>
+                <div class="options">
+                    <label><input type="radio" name="q11" value="A"> A. went</label>
+                    <label><input type="radio" name="q11" value="B"> B. is going</label>
+                    <label><input type="radio" name="q11" value="C"> C. has been</label>
+                    <label><input type="radio" name="q11" value="D"> D. had gone</label>
+                </div>
+            </div>
+            <div class="question" data-correct="D" data-points="1" data-q-id="12">
+                <p><strong>12.</strong> They ____ a new car when I saw them last week.</p>
+                <div class="options">
+                    <label><input type="radio" name="q12" value="A"> A. are buying</label>
+                    <label><input type="radio" name="q12" value="B"> B. were buying</label>
+                    <label><input type="radio" name="q12" value="C"> C. have bought</label>
+                    <label><input type="radio" name="q12" value="D"> D. bought</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="13">
+                <p><strong>13.</strong> You ____ this game for hours! You should stop now.</p>
+                <div class="options">
+                    <label><input type="radio" name="q13" value="A"> A. played</label>
+                    <label><input type="radio" name="q13" value="B"> B. have been playing</label>
+                    <label><input type="radio" name="q13" value="C"> C. are playing</label>
+                    <label><input type="radio" name="q13" value="D"> D. play</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="14">
+                <p><strong>14.</strong> I promise I ____ you tomorrow.</p>
+                <div class="options">
+                    <label><input type="radio" name="q14" value="A"> A. call</label>
+                    <label><input type="radio" name="q14" value="B"> B. am calling</label>
+                    <label><input type="radio" name="q14" value="C"> C. will call</label>
+                    <label><input type="radio" name="q14" value="D"> D. have called</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="15">
+                <p><strong>15.</strong> ____ you ever ____ to Japan?</p>
+                <div class="options">
+                    <label><input type="radio" name="q15" value="A"> A. Did / go</label>
+                    <label><input type="radio" name="q15" value="B"> B. Have / been</label>
+                    <label><input type="radio" name="q15" value="C"> C. Are / going</label>
+                    <label><input type="radio" name="q15" value="D"> D. Were / going</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="16">
+                <p><strong>16.</strong> What ____ when the fire started?</p>
+                <div class="options">
+                    <label><input type="radio" name="q16" value="A"> A. you were doing</label>
+                    <label><input type="radio" name="q16" value="B"> B. did you do</label>
+                    <label><input type="radio" name="q16" value="C"> C. were you doing</label>
+                    <label><input type="radio" name="q16" value="D"> D. have you done</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="17">
+                <p><strong>17.</strong> We ____ already ____ dinner when the guests arrived.</p>
+                <div class="options">
+                    <label><input type="radio" name="q17" value="A"> A. have / finished</label>
+                    <label><input type="radio" name="q17" value="B"> B. had / finished</label>
+                    <label><input type="radio" name="q17" value="C"> C. were / finishing</label>
+                    <label><input type="radio" name="q17" value="D"> D. finished / —</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="18">
+                <p><strong>18.</strong> He ____ in the same house since he was a child.</p>
+                <div class="options">
+                    <label><input type="radio" name="q18" value="A"> A. lived</label>
+                    <label><input type="radio" name="q18" value="B"> B. is living</label>
+                    <label><input type="radio" name="q18" value="C"> C. has lived</label>
+                    <label><input type="radio" name="q18" value="D"> D. lives</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="19">
+                <p><strong>19.</strong> "The phone is ringing!" "I ____ it!"</p>
+                <div class="options">
+                    <label><input type="radio" name="q19" value="A"> A. answer</label>
+                    <label><input type="radio" name="q19" value="B"> B. am answering</label>
+                    <label><input type="radio" name="q19" value="C"> C. will answer</label>
+                    <label><input type="radio" name="q19" value="D"> D. am going to answer</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="20">
+                <p><strong>20.</strong> I ____ a student when I met my husband.</p>
+                <div class="options">
+                    <label><input type="radio" name="q20" value="A"> A. was</label>
+                    <label><input type="radio" name="q20" value="B"> B. am</label>
+                    <label><input type="radio" name="q20" value="C"> C. have been</label>
+                    <label><input type="radio" name="q20" value="D"> D. had been</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="21">
+                <p><strong>21.</strong> My mother ____ usually ____ coffee in the evenings.</p>
+                <div class="options">
+                    <label><input type="radio" name="q21" value="A"> A. is / drinking</label>
+                    <label><input type="radio" name="q21" value="B"> B. doesn't / drink</label>
+                    <label><input type="radio" name="q21" value="C"> C. isn't / drinking</label>
+                    <label><input type="radio" name="q21" value="D"> D. don't / drink</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="22">
+                <p><strong>22.</strong> By the time the doctor arrived, the patient ____ home.</p>
+                <div class="options">
+                    <label><input type="radio" name="q22" value="A"> A. went</label>
+                    <label><input type="radio" name="q22" value="B"> B. was going</label>
+                    <label><input type="radio" name="q22" value="C"> C. had gone</label>
+                    <label><input type="radio" name="q22" value="D"> D. goes</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="23">
+                <p><strong>23.</strong> We ____ to the beach tomorrow. Everything is prepared.</p>
+                <div class="options">
+                    <label><input type="radio" name="q23" value="A"> A. will go</label>
+                    <label><input type="radio" name="q23" value="B"> B. are going</label>
+                    <label><input type="radio" name="q23" value="C"> C. go</label>
+                    <label><input type="radio" name="q23" value="D"> D. are going to go</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="24">
+                <p><strong>24.</strong> ____ you ____ the dishes yet?</p>
+                <div class="options">
+                    <label><input type="radio" name="q24" value="A"> A. Did / do</label>
+                    <label><input type="radio" name="q24" value="B"> B. Have / done</label>
+                    <label><input type="radio" name="q24" value="C"> C. Are / doing</label>
+                    <label><input type="radio" name="q24" value="D"> D. Were / doing</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="25">
+                <p><strong>25.</strong> The teacher ____ the rules to us while we ____ notes.</p>
+                <div class="options">
+                    <label><input type="radio" name="q25" value="A"> A. explained / took</label>
+                    <label><input type="radio" name="q25" value="B"> B. was explaining / took</label>
+                    <label><input type="radio" name="q25" value="C"> C. explained / were taking</label>
+                    <label><input type="radio" name="q25" value="D"> D. was explaining / were taking</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <h2>II. Módosító igék, Feltételes mód, Passzív (25 pont)</h2>
+            <div class="question" data-correct="B" data-points="1" data-q-id="26">
+                <p><strong>26.</strong> You ____ smoke in the library. It is forbidden.</p>
+                <div class="options">
+                    <label><input type="radio" name="q26" value="A"> A. don't have to</label>
+                    <label><input type="radio" name="q26" value="B"> B. mustn't</label>
+                    <label><input type="radio" name="q26" value="C"> C. shouldn't</label>
+                    <label><input type="radio" name="q26" value="D"> D. might not</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="27">
+                <p><strong>27.</strong> If I ____ rich, I ____ a bigger apartment.</p>
+                <div class="options">
+                    <label><input type="radio" name="q27" value="A"> A. am / will buy</label>
+                    <label><input type="radio" name="q27" value="B"> B. was / will buy</label>
+                    <label><input type="radio" name="q27" value="C"> C. were / would buy</label>
+                    <label><input type="radio" name="q27" value="D"> D. have been / would buy</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="28">
+                <p><strong>28.</strong> This book ____ by J.K. Rowling.</p>
+                <div class="options">
+                    <label><input type="radio" name="q28" value="A"> A. wrote</label>
+                    <label><input type="radio" name="q28" value="B"> B. has written</label>
+                    <label><input type="radio" name="q28" value="C"> C. was written</label>
+                    <label><input type="radio" name="q28" value="D"> D. is writing</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="29">
+                <p><strong>29.</strong> If you heat water to 100°C, it ____.</p>
+                <div class="options">
+                    <label><input type="radio" name="q29" value="A"> A. boils</label>
+                    <label><input type="radio" name="q29" value="B"> B. will boil</label>
+                    <label><input type="radio" name="q29" value="C"> C. is boiling</label>
+                    <label><input type="radio" name="q29" value="D"> D. would boil</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="30">
+                <p><strong>30.</strong> She ____ be at home; her car is outside.</p>
+                <div class="options">
+                    <label><input type="radio" name="q30" value="A"> A. can</label>
+                    <label><input type="radio" name="q30" value="B"> B. may</label>
+                    <label><input type="radio" name="q30" value="C"> C. must</label>
+                    <label><input type="radio" name="q30" value="D"> D. should</label>
+                </div>
+            </div>
+            <div class="question" data-correct="D" data-points="1" data-q-id="31">
+                <p><strong>31.</strong> I ____ able to finish the project on time last night.</p>
+                <div class="options">
+                    <label><input type="radio" name="q31" value="A"> A. can</label>
+                    <label><input type="radio" name="q31" value="B"> B. managed to</label>
+                    <label><input type="radio" name="q31" value="C"> C. could</label>
+                    <label><input type="radio" name="q31" value="D"> D. was</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="32">
+                <p><strong>32.</strong> If she ____ hard, she ____ the exam. (First Conditional)</p>
+                <div class="options">
+                    <label><input type="radio" name="q32" value="A"> A. study / passes</label>
+                    <label><input type="radio" name="q32" value="B"> B. studies / will pass</label>
+                    <label><input type="radio" name="q32" value="C"> C. studied / passed</label>
+                    <label><input type="radio" name="q32" value="D"> D. will study / passes</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="33">
+                <p><strong>33.</strong> The new railway station ____ last year.</p>
+                <div class="options">
+                    <label><input type="radio" name="q33" value="A"> A. built</label>
+                    <label><input type="radio" name="q33" value="B"> B. was built</label>
+                    <label><input type="radio" name="q33" value="C"> C. has built</label>
+                    <label><input type="radio" name="q33" value="D"> D. is built</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="34">
+                <p><strong>34.</strong> You ____ worry about it. Everything will be fine.</p>
+                <div class="options">
+                    <label><input type="radio" name="q34" value="A"> A. mustn't</label>
+                    <label><input type="radio" name="q34" value="B"> B. shouldn't</label>
+                    <label><input type="radio" name="q34" value="C"> C. don't have to</label>
+                    <label><input type="radio" name="q34" value="D"> D. couldn't</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="35">
+                <p><strong>35.</strong> I ____ go to the party, but I haven't decided yet.</p>
+                <div class="options">
+                    <label><input type="radio" name="q35" value="A"> A. must</label>
+                    <label><input type="radio" name="q35" value="B"> B. should</label>
+                    <label><input type="radio" name="q35" value="C"> C. might</label>
+                    <label><input type="radio" name="q35" value="D"> D. would</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="36">
+                <p><strong>36.</strong> If I ____ your address, I ____ you a postcard. (Second Conditional)</p>
+                <div class="options">
+                    <label><input type="radio" name="q36" value="A"> A. know / would send</label>
+                    <label><input type="radio" name="q36" value="B"> B. knew / would send</label>
+                    <label><input type="radio" name="q36" value="C"> C. had known / would send</label>
+                    <label><input type="radio" name="q36" value="D"> D. know / will send</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="37">
+                <p><strong>37.</strong> English ____ all over the world.</p>
+                <div class="options">
+                    <label><input type="radio" name="q37" value="A"> A. speaks</label>
+                    <label><input type="radio" name="q37" value="B"> B. is spoken</label>
+                    <label><input type="radio" name="q37" value="C"> C. spoke</label>
+                    <label><input type="radio" name="q37" value="D"> D. is speaking</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="38">
+                <p><strong>38.</strong> He ____ play the piano well when he was younger.</p>
+                <div class="options">
+                    <label><input type="radio" name="q38" value="A"> A. was able</label>
+                    <label><input type="radio" name="q38" value="B"> B. could</label>
+                    <label><input type="radio" name="q38" value="C"> C. might</label>
+                    <label><input type="radio" name="q38" value="D"> D. must</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="39">
+                <p><strong>39.</strong> The report ____ to the manager tomorrow morning.</p>
+                <div class="options">
+                    <label><input type="radio" name="q39" value="A"> A. will be submitted</label>
+                    <label><input type="radio" name="q39" value="B"> B. submits</label>
+                    <label><input type="radio" name="q39" value="C"> C. is submitted</label>
+                    <label><input type="radio" name="q39" value="D"> D. will submit</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="40">
+                <p><strong>40.</strong> You look tired. You ____ take a break.</p>
+                <div class="options">
+                    <label><input type="radio" name="q40" value="A"> A. must</label>
+                    <label><input type="radio" name="q40" value="B"> B. should</label>
+                    <label><input type="radio" name="q40" value="C"> C. have to</label>
+                    <label><input type="radio" name="q40" value="D"> D. can</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="41">
+                <p><strong>41.</strong> I ____ used to drive on the left when I first moved to London.</p>
+                <div class="options">
+                    <label><input type="radio" name="q41" value="A"> A. was</label>
+                    <label><input type="radio" name="q41" value="B"> B. am</label>
+                    <label><input type="radio" name="q41" value="C"> C. got</label>
+                    <label><input type="radio" name="q41" value="D"> D. could</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="42">
+                <p><strong>42.</strong> If the temperature ____ below zero, water ____ into ice. (Zero Conditional)</p>
+                <div class="options">
+                    <label><input type="radio" name="q42" value="A"> A. drops / turns</label>
+                    <label><input type="radio" name="q42" value="B"> B. drop / turns</label>
+                    <label><input type="radio" name="q42" value="C"> C. will drop / will turn</label>
+                    <label><input type="radio" name="q42" value="D"> D. dropped / would turn</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="43">
+                <p><strong>43.</strong> His car ____ last night, so he had to call the police.</p>
+                <div class="options">
+                    <label><input type="radio" name="q43" value="A"> A. stole</label>
+                    <label><input type="radio" name="q43" value="B"> B. has stolen</label>
+                    <label><input type="radio" name="q43" value="C"> C. was stolen</label>
+                    <label><input type="radio" name="q43" value="D"> D. had been stolen</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="44">
+                <p><strong>44.</strong> You ____ leave your phone on during the performance.</p>
+                <div class="options">
+                    <label><input type="radio" name="q44" value="A"> A. don't have to</label>
+                    <label><input type="radio" name="q44" value="B"> B. mustn't</label>
+                    <label><input type="radio" name="q44" value="C"> C. shouldn't</label>
+                    <label><input type="radio" name="q44" value="D"> D. couldn't</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="45">
+                <p><strong>45.</strong> The letter ____ last week.</p>
+                <div class="options">
+                    <label><input type="radio" name="q45" value="A"> A. sent</label>
+                    <label><input type="radio" name="q45" value="B"> B. was send</label>
+                    <label><input type="radio" name="q45" value="C"> C. was sent</label>
+                    <label><input type="radio" name="q45" value="D"> D. is sent</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="46">
+                <p><strong>46.</strong> I ____ use a computer now, but it was difficult at first.</p>
+                <div class="options">
+                    <label><input type="radio" name="q46" value="A"> A. am used to</label>
+                    <label><input type="radio" name="q46" value="B"> B. used to</label>
+                    <label><input type="radio" name="q46" value="C"> C. get used to</label>
+                    <label><input type="radio" name="q46" value="D"> D. used</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="47">
+                <p><strong>47.</strong> If I ____ enough money, I ____ that camera. (First Conditional)</p>
+                <div class="options">
+                    <label><input type="radio" name="q47" value="A"> A. have / will buy</label>
+                    <label><input type="radio" name="q47" value="B"> B. had / would buy</label>
+                    <label><input type="radio" name="q47" value="C"> C. will have / buy</label>
+                    <label><input type="radio" name="q47" value="D"> D. had / will buy</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="48">
+                <p><strong>48.</strong> She ____ be late for the meeting, but I doubt it.</p>
+                <div class="options">
+                    <label><input type="radio" name="q48" value="A"> A. must</label>
+                    <label><input type="radio" name="q48" value="B"> B. should</label>
+                    <label><input type="radio" name="q48" value="C"> C. might</label>
+                    <label><input type="radio" name="q48" value="D"> D. ought</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="49">
+                <p><strong>49.</strong> ____ you able to swim when you were five?</p>
+                <div class="options">
+                    <label><input type="radio" name="q49" value="A"> A. Can</label>
+                    <label><input type="radio" name="q49" value="B"> B. Were</label>
+                    <label><input type="radio" name="q49" value="C"> C. Did</label>
+                    <label><input type="radio" name="q49" value="D"> D. Had</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="50">
+                <p><strong>50.</strong> The building ____ in 1850.</p>
+                <div class="options">
+                    <label><input type="radio" name="q50" value="A"> A. renovated</label>
+                    <label><input type="radio" name="q50" value="B"> B. has been renovated</label>
+                    <label><input type="radio" name="q50" value="C"> C. was renovated</label>
+                    <label><input type="radio" name="q50" value="D"> D. is renovating</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <h2>III. Egyéb Szerkezetek (30 pont)</h2>
+            <div class="question" data-correct="B" data-points="1" data-q-id="51">
+                <p><strong>51.</strong> This is the house ____ I was born.</p>
+                <div class="options">
+                    <label><input type="radio" name="q51" value="A"> A. which</label>
+                    <label><input type="radio" name="q51" value="B"> B. where</label>
+                    <label><input type="radio" name="q51" value="C"> C. who</label>
+                    <label><input type="radio" name="q51" value="D"> D. that</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="52">
+                <p><strong>52.</strong> The man ____ is standing next to the window is my boss.</p>
+                <div class="options">
+                    <label><input type="radio" name="q52" value="A"> A. which</label>
+                    <label><input type="radio" name="q52" value="B"> B. what</label>
+                    <label><input type="radio" name="q52" value="C"> C. who</label>
+                    <label><input type="radio" name="q52" value="D"> D. where</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="53">
+                <p><strong>53.</strong> I enjoy ____ long walks in the evening.</p>
+                <div class="options">
+                    <label><input type="radio" name="q53" value="A"> A. to take</label>
+                    <label><input type="radio" name="q53" value="B"> B. taking</label>
+                    <label><input type="radio" name="q53" value="C"> C. take</label>
+                    <label><input type="radio" name="q53" value="D"> D. took</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="54">
+                <p><strong>54.</strong> She decided ____ a new job.</p>
+                <div class="options">
+                    <label><input type="radio" name="q54" value="A"> A. look for</label>
+                    <label><input type="radio" name="q54" value="B"> B. looking for</label>
+                    <label><input type="radio" name="q54" value="C"> C. to look for</label>
+                    <label><input type="radio" name="q54" value="D"> D. for looking</label>
+                </div>
+            </div>
+            <div class="question" data-correct="D" data-points="1" data-q-id="55">
+                <p><strong>55.</strong> There is ____ milk left in the fridge.</p>
+                <div class="options">
+                    <label><input type="radio" name="q55" value="A"> A. many</label>
+                    <label><input type="radio" name="q55" value="B"> B. a lot</label>
+                    <label><input type="radio" name="q55" value="C"> C. a few</label>
+                    <label><input type="radio" name="q55" value="D"> D. hardly any</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="56">
+                <p><strong>56.</strong> He is ____ tall ____ his brother.</p>
+                <div class="options">
+                    <label><input type="radio" name="q56" value="A"> A. so / that</label>
+                    <label><input type="radio" name="q56" value="B"> B. too / than</label>
+                    <label><input type="radio" name="q56" value="C"> C. as / as</label>
+                    <label><input type="radio" name="q56" value="D"> D. such / that</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="57">
+                <p><strong>57.</strong> We spent ____ time planning the trip.</p>
+                <div class="options">
+                    <label><input type="radio" name="q57" value="A"> A. many</label>
+                    <label><input type="radio" name="q57" value="B"> B. much</label>
+                    <label><input type="radio" name="q57" value="C"> C. a few</label>
+                    <label><input type="radio" name="q57" value="D"> D. a number of</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="58">
+                <p><strong>58.</strong> I apologized ____ being late.</p>
+                <div class="options">
+                    <label><input type="radio" name="q58" value="A"> A. for</label>
+                    <label><input type="radio" name="q58" value="B"> B. to</label>
+                    <label><input type="radio" name="q58" value="C"> C. about</label>
+                    <label><input type="radio" name="q58" value="D"> D. of</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="59">
+                <p><strong>59.</strong> The police officer asked me ____ I was going.</p>
+                <div class="options">
+                    <label><input type="radio" name="q59" value="A"> A. where</label>
+                    <label><input type="radio" name="q59" value="B"> B. what</label>
+                    <label><input type="radio" name="q59" value="C"> C. that</label>
+                    <label><input type="radio" name="q59" value="D"> D. if</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="60">
+                <p><strong>60.</strong> They have ____ furniture in their living room.</p>
+                <div class="options">
+                    <label><input type="radio" name="q60" value="A"> A. a lot of</label>
+                    <label><input type="radio" name="q60" value="B"> B. many</label>
+                    <label><input type="radio" name="q60" value="C"> C. a few</label>
+                    <label><input type="radio" name="q60" value="D"> D. some of</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="61">
+                <p><strong>61.</strong> She stopped ____ coffee and switched to tea.</p>
+                <div class="options">
+                    <label><input type="radio" name="q61" value="A"> A. to drink</label>
+                    <label><input type="radio" name="q61" value="B"> B. drink</label>
+                    <label><input type="radio" name="q61" value="C"> C. drinking</label>
+                    <label><input type="radio" name="q61" value="D"> D. for drinking</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="62">
+                <p><strong>62.</strong> I would like ____ you about the new project.</p>
+                <div class="options">
+                    <label><input type="radio" name="q62" value="A"> A. talking</label>
+                    <label><input type="radio" name="q62" value="B"> B. to talk</label>
+                    <label><input type="radio" name="q62" value="C"> C. talk</label>
+                    <label><input type="radio" name="q62" value="D"> D. talked</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="63">
+                <p><strong>63.</strong> The girl ____ phone was stolen reported it to the police.</p>
+                <div class="options">
+                    <label><input type="radio" name="q63" value="A"> A. who</label>
+                    <label><input type="radio" name="q63" value="B"> B. whose</label>
+                    <label><input type="radio" name="q63" value="C"> C. which</label>
+                    <label><input type="radio" name="q63" value="D"> D. where</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="64">
+                <p><strong>64.</strong> It was ____ a difficult exam ____ nobody passed.</p>
+                <div class="options">
+                    <label><input type="radio" name="q64" value="A"> A. such / that</label>
+                    <label><input type="radio" name="q64" value="B"> B. so / that</label>
+                    <label><input type="radio" name="q64" value="C"> C. too / for</label>
+                    <label><input type="radio" name="q64" value="D"> D. very / that</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="65">
+                <p><strong>65.</strong> He speaks English ____ than his wife.</p>
+                <div class="options">
+                    <label><input type="radio" name="q65" value="A"> A. gooder</label>
+                    <label><input type="radio" name="q65" value="B"> B. better</label>
+                    <label><input type="radio" name="q65" value="C"> C. well</label>
+                    <label><input type="radio" name="q65" value="D"> D. best</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="66">
+                <p><strong>66.</strong> I hate ____ up early on Sundays.</p>
+                <div class="options">
+                    <label><input type="radio" name="q66" value="A"> A. to get</label>
+                    <label><input type="radio" name="q66" value="B"> B. getting</label>
+                    <label><input type="radio" name="q66" value="C"> C. get</label>
+                    <label><input type="radio" name="q66" value="D"> D. to getting</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="67">
+                <p><strong>67.</strong> We went to the restaurant ____ they serve the best pizza.</p>
+                <div class="options">
+                    <label><input type="radio" name="q67" value="A"> A. which</label>
+                    <label><input type="radio" name="q67" value="B"> B. where</label>
+                    <label><input type="radio" name="q67" value="C"> C. that</label>
+                    <label><input type="radio" name="q67" value="D"> D. what</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="68">
+                <p><strong>68.</strong> There were ____ people at the concert.</p>
+                <div class="options">
+                    <label><input type="radio" name="q68" value="A"> A. too much</label>
+                    <label><input type="radio" name="q68" value="B"> B. too many</label>
+                    <label><input type="radio" name="q68" value="C"> C. too few</label>
+                    <label><input type="radio" name="q68" value="D"> D. too little</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="69">
+                <p><strong>69.</strong> I suggested ____ out for dinner.</p>
+                <div class="options">
+                    <label><input type="radio" name="q69" value="A"> A. to go</label>
+                    <label><input type="radio" name="q69" value="B"> B. going</label>
+                    <label><input type="radio" name="q69" value="C"> C. go</label>
+                    <label><input type="radio" name="q69" value="D"> D. went</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="70">
+                <p><strong>70.</strong> My friend told me ____ was going to rain.</p>
+                <div class="options">
+                    <label><input type="radio" name="q70" value="A"> A. if it</label>
+                    <label><input type="radio" name="q70" value="B"> B. that it</label>
+                    <label><input type="radio" name="q70" value="C"> C. what it</label>
+                    <label><input type="radio" name="q70" value="D"> D. where it</label>
+                </div>
+            </div>
+            <div class="question" data-correct="D" data-points="1" data-q-id="71">
+                <p><strong>71.</strong> I look forward ____ you soon.</p>
+                <div class="options">
+                    <label><input type="radio" name="q71" value="A"> A. see</label>
+                    <label><input type="radio" name="q71" value="B"> B. seeing</label>
+                    <label><input type="radio" name="q71" value="C"> C. to see</label>
+                    <label><input type="radio" name="q71" value="D"> D. to seeing</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="72">
+                <p><strong>72.</strong> He is ____ to drive a car.</p>
+                <div class="options">
+                    <label><input type="radio" name="q72" value="A"> A. too young</label>
+                    <label><input type="radio" name="q72" value="B"> B. young enough</label>
+                    <label><input type="radio" name="q72" value="C"> C. enough young</label>
+                    <label><input type="radio" name="q72" value="D"> D. so young</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="73">
+                <p><strong>73.</strong> They don't have ____ information about the flight.</p>
+                <div class="options">
+                    <label><input type="radio" name="q73" value="A"> A. many</label>
+                    <label><input type="radio" name="q73" value="B"> B. much</label>
+                    <label><input type="radio" name="q73" value="C"> C. a few</label>
+                    <label><input type="radio" name="q73" value="D"> D. a lot</label>
+                </div>
+            </div>
+            <div class="question" data-correct="A" data-points="1" data-q-id="74">
+                <p><strong>74.</strong> She is ____ person I know.</p>
+                <div class="options">
+                    <label><input type="radio" name="q74" value="A"> A. the kindest</label>
+                    <label><input type="radio" name="q74" value="B"> B. kinder</label>
+                    <label><input type="radio" name="q74" value="C"> C. the most kind</label>
+                    <label><input type="radio" name="q74" value="D"> D. kind</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="75">
+                <p><strong>75.</strong> I stopped ____ when the phone rang.</p>
+                <div class="options">
+                    <label><input type="radio" name="q75" value="A"> A. to read</label>
+                    <label><input type="radio" name="q75" value="B"> B. reading</label>
+                    <label><input type="radio" name="q75" value="C"> C. read</label>
+                    <label><input type="radio" name="q75" value="D"> D. to reading</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="76">
+                <p><strong>76.</strong> The car, ____ they bought last year, is very fast.</p>
+                <div class="options">
+                    <label><input type="radio" name="q76" value="A"> A. who</label>
+                    <label><input type="radio" name="q76" value="B"> B. whose</label>
+                    <label><input type="radio" name="q76" value="C"> C. which</label>
+                    <label><input type="radio" name="q76" value="D"> D. where</label>
+                </div>
+            </div>
+            <div class="question" data-correct="C" data-points="1" data-q-id="77">
+                <p><strong>77.</strong> I need to buy ____ new pair of shoes.</p>
+                <div class="options">
+                    <label><input type="radio" name="q77" value="A"> A. the</label>
+                    <label><input type="radio" name="q77" value="B"> B. an</label>
+                    <label><input type="radio" name="q77" value="C"> C. a</label>
+                    <label><input type="radio" name="q77" value="D"> D. –</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="78">
+                <p><strong>78.</strong> The children are ____ noise!</p>
+                <div class="options">
+                    <label><input type="radio" name="q78" value="A"> A. making so</label>
+                    <label><input type="radio" name="q78" value="B"> B. making such a</label>
+                    <label><input type="radio" name="q78" value="C"> C. making so a</label>
+                    <label><input type="radio" name="q78" value="D"> D. making such</label>
+                </div>
+            </div>
+            <div class="question" data-correct="D" data-points="1" data-q-id="79">
+                <p><strong>79.</strong> We need ____ help with this task.</p>
+                <div class="options">
+                    <label><input type="radio" name="q79" value="A"> A. few</label>
+                    <label><input type="radio" name="q79" value="B"> B. a few</label>
+                    <label><input type="radio" name="q79" value="C"> C. little</label>
+                    <label><input type="radio" name="q79" value="D"> D. a little</label>
+                </div>
+            </div>
+            <div class="question" data-correct="B" data-points="1" data-q-id="80">
+                <p><strong>80.</strong> He refused ____ my questions.</p>
+                <div class="options">
+                    <label><input type="radio" name="q80" value="A"> A. answering</label>
+                    <label><input type="radio" name="q80" value="B"> B. to answer</label>
+                    <label><input type="radio" name="q80" value="C"> C. answer</label>
+                    <label><input type="radio" name="q80" value="D"> D. answered</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="question-group">
+            <h2>IV. Szövegértés (20 pont)</h2>
+            <div class="reading-text">
+                <h3>The Rise of Digital Nomads</h3>
+                <p>The concept of the "digital nomad" – someone who earns a living working remotely while travelling the world – has become increasingly popular over the last decade. It used to be a lifestyle reserved for freelance writers or web designers, but the pandemic accelerated this trend, allowing professionals in many different fields, from marketing to finance, to join this movement.</p>
+                <p>The primary attraction is the freedom to choose your location. Instead of being tied to a single office, digital nomads can work from a beach in Thailand, a coffee shop in Paris, or a mountain cabin in Italy. However, this life isn't without its challenges. One major difficulty is maintaining a work-life balance. When your office is also your holiday destination, it can be hard to switch off. Nomads often struggle with loneliness, too, as they frequently move, leaving behind new friends and established routines.</p>
+                <p>Many governments are starting to embrace this trend by introducing 'digital nomad visas'. Countries like Croatia, Estonia, and Portugal offer special residency permits that allow remote workers to legally stay for up to a year or more. This makes the bureaucratic side of the lifestyle much easier. For host countries, this influx of working tourists is a welcome boost to the local economy, as these visitors typically earn money abroad but spend it locally.</p>
+                <p>Ultimately, the digital nomad lifestyle requires strong self-discipline, excellent time management skills, and reliable Wi-Fi, but for those who successfully navigate the challenges, it offers an unparalleled level of personal and professional flexibility.</p>
+            </div>
+            
+            <div class="question" data-correct="C" data-points="4" data-q-id="81">
+                <p><strong>81.</strong> A szöveg szerint miért gyorsult fel a digitális nomádok trendje az utóbbi időben? (4 pont)</p>
+                <div class="options">
+                    <label><input type="radio" name="q81" value="A"> A. Sok ország bevezette a digitális nomád vízumot.</label>
+                    <label><input type="radio" name="q81" value="B"> B. A távoli munka már csak a szabadúszó íróknak van fenntartva.</label>
+                    <label><input type="radio" name="q81" value="C"> C. A koronavírus-járvány miatt sok szakma válhatott távoli munkává.</label>
+                    <label><input type="radio" name="q81" value="D"> D. Sokan szeretnének Thaiföldön élni.</label>
+                </div>
+            </div>
+            
+            <div class="question" data-correct="C" data-points="4" data-q-id="82">
+                <p><strong>82.</strong> Melyik NEM tartozik a digitális nomád életmód fő nehézségei közé a szöveg szerint? (4 pont)</p>
+                <div class="options">
+                    <label><input type="radio" name="q82" value="A"> A. A munka és a magánélet egyensúlyának megtartása.</label>
+                    <label><input type="radio" name="q82" value="B"> B. A tartós magány és a rutintalanság.</label>
+                    <label><input type="radio" name="q82" value="C"> C. A megfelelő technikai felszerelés beszerzése.</label>
+                    <label><input type="radio" name="q82" value="D"> D. A barátok és a megszokott rutinok elhagyása.</label>
+                </div>
+            </div>
+            
+            <div class="question" data-correct="D" data-points="4" data-q-id="83">
+                <p><strong>83.</strong> Mi a fő előnye egy fogadó országnak a digitális nomád vízumok bevezetéséből? (4 pont)</p>
+                <div class="options">
+                    <label><input type="radio" name="q83" value="A"> A. Több helyi lakos kap munkát a külföldi irodákban.</label>
+                    <label><input type="radio" name="q83" value="B"> B. A nomádok nem költenek pénzt a helyi szolgáltatásokra.</label>
+                    <label><input type="radio" name="q83" value="C"> C. Az ország pénzügyi szektorát erősítik a külföldi fizetések.</label>
+                    <label><input type="radio" name="q83" value="D"> D. A nomádok külföldön keresett pénze a helyi gazdaságot élénkíti.</label>
+                </div>
+            </div>
+            
+            <div class="question" data-correct="C" data-points="4" data-q-id="84">
+                <p><strong>84.</strong> Mit jelent a 'bureaucratic side' kifejezés ebben a kontextusban? (4 pont)</p>
+                <div class="options">
+                    <label><input type="radio" name="q84" value="A"> A. Azokat a turisztikai tevékenységeket, amelyekhez engedély kell.</label>
+                    <label><input type="radio" name="q84" value="B"> B. A digitális nomádoknak szánt közösségi hálózatokat.</label>
+                    <label><input type="radio" name="q84" value="C"> C. A munkavállalási engedélyekkel és tartózkodással kapcsolatos hivatalos eljárásokat.</label>
+                    <label><input type="radio" name="q84" value="D"> D. A nomádok által használt szoftverek és technológia bonyolultságát.</label>
+                </div>
+            </div>
+            
+            <div class="question" data-correct="Nyílt: strong self-discipline; excellent time management skills; reliable Wi-Fi" data-points="4" data-q-id="85">
+                <p><strong>85.</strong> Soroljon fel két olyan tulajdonságot, amelyet a szöveg szerint a digitális nomád életmód megkövetel valakitől. (4 pont)</p>
+                <textarea class="reading-answer-box" name="q85" id="q85-text" rows="3"></textarea>
+            </div>
+        </div>
+        
+        <div class="control-buttons">
+            <button type="button" id="check-button" onclick="checkQuiz()">Válaszok Ellenőrzése és Pontozás</button>
+            <button type="button" id="teacher-button" onclick="showTeacherView()">Tanári Megoldások (Jelszóval)</button>
+        </div>
+        
+        <div id="result"></div>
+        
+    </form>
+    
+    <div id="teacher-view">
+        <h3>🔑 Tanári Megoldókulcs és Diákeredmények</h3>
+        <div id="student-results-summary">
+            <p>Kérem, először nyomja meg a "Válaszok Ellenőrzése és Pontozás" gombot a diák válaszainak feldolgozásához.</p>
+        </div>
+        <button type="button" id="download-button" onclick="downloadResults()" style="display:none; margin-top: 15px;">📥 Eredmények Letöltése (.csv)</button>
+    </div>
+</div>
+
+<script>
+    // ----------------------------------------------------
+    // ALAP BEÁLLÍTÁSOK
+    // ----------------------------------------------------
+    const CORRECT_ANSWERS = {
+        '1': 'B', '2': 'C', '3': 'B', '4': 'C', '5': 'C', '6': 'B', '7': 'A', '8': 'B', '9': 'C', '10': 'B', 
+        '11': 'C', '12': 'D', '13': 'B', '14': 'C', '15': 'B', '16': 'C', '17': 'B', '18': 'C', '19': 'C', '20': 'A', 
+        '21': 'B', '22': 'C', '23': 'B', '24': 'B', '25': 'C', 
+        '26': 'B', '27': 'C', '28': 'C', '29': 'A', '30': 'C', '31': 'D', '32': 'B', '33': 'B', '34': 'C', '35': 'C', 
+        '36': 'B', '37': 'B', '38': 'B', '39': 'A', '40': 'B', '41': 'C', '42': 'A', '43': 'C', '44': 'B', '45': 'C', 
+        '46': 'A', '47': 'A', '48': 'C', '49': 'B', '50': 'C',
+        '51': 'B', '52': 'C', '53': 'B', '54': 'C', '55': 'D', '56': 'C', '57': 'B', '58': 'A', '59': 'A', '60': 'A', 
+        '61': 'C', '62': 'B', '63': 'B', '64': 'A', '65': 'B', '66': 'B', '67': 'B', '68': 'B', '69': 'B', '70': 'B', 
+        '71': 'D', '72': 'B', '73': 'B', '74': 'A', '75': 'B', '76': 'C', '77': 'C', '78': 'B', '79': 'D', '80': 'B',
+        '81': 'C', '82': 'C', '83': 'D', '84': 'C'
+    };
+
+    const READING_KEYWORDS = [
+        'strong self-discipline', 'excellent time management skills', 'reliable wi-fi',
+        'self-discipline', 'time management', 'wifi', 'disciplin', 'ido kezeles', 'wi-fi', 'internet'
+    ];
+    
+    let studentResults = null; // Ide tároljuk a diák eredményeit
+
+    // ----------------------------------------------------
+    // PONTOZÁSI LOGIKA (DIÁK NÉZET)
+    // ----------------------------------------------------
+    function checkQuiz() {
+        let totalScore = 0;
+        const questions = document.querySelectorAll('.question');
+        const readingTextAnswer = document.getElementById('q85-text').value.toLowerCase().trim();
+        const resultsData = [];
+        
+        // Először eltávolítjuk az előző ellenőrzés visszajelzéseit (ha a tanár belépett)
+        questions.forEach(q => {
+            q.querySelectorAll('.options label').forEach(label => {
+                label.classList.remove('correct', 'incorrect');
+                const existingTip = label.querySelector('.correct-answer');
+                if (existingTip) existingTip.remove();
+            });
+        });
+
+
+        // Nyelvtani és Feleletválasztós pontozás (1-84)
+        questions.forEach(q => {
+            const qId = q.dataset.qId;
+            const correct = CORRECT_ANSWERS[qId];
+            const points = parseInt(q.dataset.points);
+            const userAnswerElement = document.querySelector(`input[name="q${qId}"]:checked`);
+            
+            let isCorrect = false;
+            let userAnswer = 'Nincs válasz';
+
+            if (userAnswerElement) {
+                userAnswer = userAnswerElement.value;
+                if (userAnswer === correct) {
+                    isCorrect = true;
+                    totalScore += points;
+                }
+            }
+            
+            // Eredmény tárolása
+            resultsData.push({
+                qId: qId,
+                questionText: q.querySelector('p').textContent.trim(),
+                userAnswer: userAnswer,
+                correctAnswer: correct,
+                isCorrect: isCorrect,
+                points: points,
+                type: 'multi'
+            });
+        });
+
+        // Szövegértés nyílt kérdésének pontozása (85)
+        let readingScore = 0;
+        let feedback85 = document.getElementById('q85-text').value.trim() || "Nincs válasz";
+        
+        if (readingTextAnswer) {
+            
+            const answers = readingTextAnswer.split(/[,;\n]/).map(a => a.trim().toLowerCase());
+            let foundKeywords = new Set();
+
+            answers.forEach(ans => {
+                // Minimum 4 karakter hosszú kulcsszavakat keresünk
+                if (ans.length > 3) {
+                    READING_KEYWORDS.forEach(keyword => {
+                        const cleanKeyword = keyword.toLowerCase();
+                        // Ellenőrzés, hogy a kulcsszó része-e a válasznak, vagy fordítva
+                        if (ans.includes(cleanKeyword) || cleanKeyword.includes(ans)) {
+                             // Az egyedi kulcsszó-csoportok alapján pontozunk (pl. discipline, time, wifi)
+                             foundKeywords.add(cleanKeyword.split(' ')[0]); 
+                        }
+                    });
+                }
+            });
+            
+            // Két egyedi csoport találatért (pl. 'self-discipline' és 'time management') 4 pont, egy találatért 2 pont
+            const uniqueKeywordsCount = Math.min(2, foundKeywords.size);
+            readingScore = uniqueKeywordsCount * 2;
+            totalScore += readingScore;
+        }
+
+        resultsData.push({
+            qId: '85',
+            questionText: document.querySelector('.question[data-q-id="85"] p').textContent.trim(),
+            userAnswer: feedback85,
+            correctAnswer: 'strong self-discipline; excellent time management skills; reliable Wi-Fi (2 pont/találat, max 4 pont)',
+            isCorrect: readingScore === 4,
+            score: readingScore,
+            points: 4,
+            type: 'text'
+        });
+        
+        // Globális eredmény objektum a tanár számára
+        studentResults = {
+            meta: {
+                name: document.getElementById('student-name').value || 'Nincs kitöltve',
+                class: document.getElementById('student-class').value || 'Nincs kitöltve',
+                email: document.getElementById('student-email').value || 'Nincs kitöltve',
+                date: document.getElementById('test-date').value || 'Nincs kitöltve',
+                totalScore: totalScore,
+                maxScore: 100
+            },
+            data: resultsData
+        };
+
+        // Eredmény kijelzése (CSAK a pontszám a diáknak)
+        const level = determineLevel(totalScore);
+        const resultDiv = document.getElementById('result');
+        
+        resultDiv.innerHTML = `
+            <h2>Összpontszám: ${totalScore} / 100 pont</h2>
+            <p><strong>Javasolt szint: ${level}</strong></p>
+        `;
+        resultDiv.style.display = 'block';
+    }
+
+    // ----------------------------------------------------
+    // TANÁRI NÉZET ÉS VISSZAJELZÉS
+    // ----------------------------------------------------
+    function showTeacherView() {
+        const teacherView = document.getElementById('teacher-view');
+        const summaryDiv = document.getElementById('student-results-summary');
+        const downloadButton = document.getElementById('download-button');
+        
+        // Jelszó ellenőrzés
+        const password = prompt("Kérem adja meg a tanári jelszót a megoldások megtekintéséhez:");
+        
+        if (password === "tanar") {
+            teacherView.style.display = 'block';
+            
+            if (!studentResults) {
+                summaryDiv.innerHTML = '<p style="color: red; font-weight: bold;">Hiba: A diák még nem ellenőrizte a válaszait! Kérjük, nyomja meg a "Válaszok Ellenőrzése és Pontozás" gombot.</p>';
+                downloadButton.style.display = 'none';
+                return;
+            }
+
+            downloadButton.style.display = 'inline-block';
+            let summaryHTML = `
+                <h3>Diák adatai és végeredmény</h3>
+                <p><strong>Név:</strong> ${studentResults.meta.name}</p>
+                <p><strong>Osztály:</strong> ${studentResults.meta.class}</p>
+                <p><strong>E-mail:</strong> ${studentResults.meta.email}</p>
+                <p><strong>Dátum:</strong> ${studentResults.meta.date}</p>
+                <p style="font-size: 1.3em; color: #1e7e34;"><strong>Elért pontszám: ${studentResults.meta.totalScore} / ${studentResults.meta.maxScore}</strong></p>
+                
+                <hr>
+                <h3>Diák Megoldásai Kérdésenként</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                    <thead>
+                        <tr style="background-color: #f2f2f2;">
+                            <th style="padding: 8px; border: 1px solid #ddd; text-align: left; width: 40%;">Kérdés (kivonat)</th>
+                            <th style="padding: 8px; border: 1px solid #ddd; width: 15%;">Diák válasza</th>
+                            <th style="padding: 8px; border: 1px solid #ddd; width: 15%;">Helyes válasz</th>
+                            <th style="padding: 8px; border: 1px solid #ddd; width: 30%;">Státusz / Pont</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            studentResults.data.forEach(result => {
+                const isCorrectMax = result.type === 'multi' ? result.isCorrect : (result.score === result.points);
+                const statusIcon = isCorrectMax ? '✅' : (result.type === 'text' && result.score > 0 ? '🟡' : '❌');
+                const statusColor = isCorrectMax ? '#d4edda' : (result.type === 'text' && result.score > 0 ? '#fff3cd' : '#f8d7da');
+                
+                let studentAnswerDisplay = result.userAnswer;
+                let statusText = `${statusIcon} ` + (isCorrectMax ? 'Helyes' : 'Helytelen');
+                
+                if (result.type === 'text') {
+                    statusText = `Szövegértés: ${statusIcon} ${result.score} / ${result.points} pont`;
+                    // Két sornyi válasz megjelenítése a táblázatban
+                    studentAnswerDisplay = result.userAnswer.split('\n').slice(0, 2).join(' / ') || result.userAnswer;
+                    if (studentAnswerDisplay.length > 50) {
+                        studentAnswerDisplay = studentAnswerDisplay.substring(0, 50) + '...';
+                    }
+                } else {
+                    statusText += ` (${result.points} pont)`;
+                }
+
+                summaryHTML += `
+                    <tr style="background-color: ${statusColor};">
+                        <td style="padding: 8px; border: 1px solid #ddd;"><strong>${result.qId}.</strong> ${result.questionText.substring(0, 50)}...</td>
+                        <td style="padding: 8px; border: 1px solid #ddd; word-break: break-word; font-weight: bold;">${studentAnswerDisplay}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${result.correctAnswer}</td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">${statusText}</td>
+                    </tr>
+                `;
+
+                // Visszajelzés a fő teszt felületén (CSAK TANÁR látja)
+                const qElement = document.querySelector(`.question[data-q-id="${result.qId}"]`);
+                if (qElement && result.type === 'multi') {
+                    // Eltávolítja az előző jelöléseket, ha van (frissítéskor)
+                    qElement.querySelectorAll('.options label').forEach(label => {
+                        label.classList.remove('correct', 'incorrect');
+                        const existingTip = label.querySelector('.correct-answer');
+                        if (existingTip) existingTip.remove();
+                    });
+
+                    const userRadio = document.querySelector(`input[name="q${result.qId}"][value="${result.userAnswer}"]`);
+                    
+                    if (userRadio) {
+                        const userLabel = userRadio.closest('label');
+                        userLabel.classList.add(result.isCorrect ? 'correct' : 'incorrect');
+                        
+                        // Kijelzés a helyes válaszról
+                        if (!result.isCorrect) {
+                            const correctAnswerLabel = document.querySelector(`input[name="q${result.qId}"][value="${result.correctAnswer}"]`).closest('label');
+                            if (correctAnswerLabel) {
+                                correctAnswerLabel.classList.add('correct');
+                                const tip = document.createElement('span');
+                                tip.classList.add('correct-answer');
+                                tip.textContent = ' (Helyes: ' + result.correctAnswer + ')';
+                                correctAnswerLabel.appendChild(tip);
+                            }
+                        }
+                    }
+                }
+            });
+
+            summaryHTML += '</tbody></table>';
+            summaryDiv.innerHTML = summaryHTML;
+
+        } else if (password !== null) {
+            alert("Helytelen jelszó!");
+            teacherView.style.display = 'none';
+            downloadButton.style.display = 'none';
+        }
+    }
+    
+    // ----------------------------------------------------
+    // LETÖLTÉSI FÜGGVÉNY (JAVÍTVA BOM-mal és kódolással)
+    // ----------------------------------------------------
+    function downloadResults() {
+        if (!studentResults) {
+            alert("Nincsenek eredmények letöltéshez. Először ellenőrizze a válaszokat.");
+            return;
+        }
+
+        const meta = studentResults.meta;
+        
+        // CSV Fejléc (a beviteli mezők nevének egyeznie kell a tartalommal)
+        let fileContent = `"Q_ID";"STATUSZ";"ELÉRT_PONT";"MAX_PONT";"DIÁK_VÁLASZA";"HELYES_VÁLASZ";"KÉRDÉS_RÉSZLET"\n`;
+
+        studentResults.data.forEach(result => {
+            const status = result.isCorrect ? 'HELYES' : (result.type === 'text' && result.score > 0 ? 'RÉSZBEN_HELYES' : 'HELYTELEN');
+            const achievedPoints = result.type === 'text' ? result.score : (result.isCorrect ? result.points : 0);
+            
+            // CSV-kompatibilis formátum: minden mező idézőjelben, a belső idézőjelek duplázva, a sortörések eltávolítva.
+            const cleanAnswer = result.userAnswer.replace(/"/g, '""').replace(/\n/g, ' ');
+            const cleanCorrect = result.correctAnswer.replace(/"/g, '""').replace(/\n/g, ' ');
+            const cleanQuestion = result.questionText.replace(/"/g, '""').replace(/\n/g, ' ');
+
+            fileContent += `"${result.qId}";`;
+            fileContent += `"${status}";`;
+            fileContent += `"${achievedPoints}";`;
+            fileContent += `"${result.points}";`;
+            fileContent += `"${cleanAnswer}";`;
+            fileContent += `"${cleanCorrect}";`;
+            fileContent += `"${cleanQuestion}"\n`;
+        });
+
+        // Metaadatok hozzáadása a CSV elejéhez, de megjegyzésként
+        const metaData = `# Diák: ${meta.name} | Osztály: ${meta.class} | Dátum: ${meta.date} | Eredmény: ${meta.totalScore}/${meta.maxScore} | Szint: ${determineLevel(meta.totalScore)}\n`;
+        fileContent = metaData + fileContent;
+
+
+        const filename = `eredmeny_${meta.name.replace(/\s/g, '_')}_${meta.date}.csv`;
+        
+        // CSV fájl létrehozása UTF-8 kódolással és BOM jelöléssel
+        // A \uFEFF (BOM) segíti a Microsoft Excel, a Google Sheets és más programok helyes kódolás-felismerését
+        const blob = new Blob(["\uFEFF" + fileContent], { type: 'text/csv;charset=utf-8;' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = filename;
+        link.target = "_blank"; // Segítheti a stabil letöltést
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+    
+    // ----------------------------------------------------
+    // SEGÉDFÜGGVÉNYEK
+    // ----------------------------------------------------
+    function determineLevel(score) {
+        if (score >= 86) return 'C1 (Haladó/Felsőfok)';
+        if (score >= 71) return 'B2 (Középfok)';
+        if (score >= 46) return 'B1 (Küszöbszint)';
+        return 'A2 vagy alacsonyabb (Alapszint)';
+    }
+
+</script>
+
+</body>
+</html>
